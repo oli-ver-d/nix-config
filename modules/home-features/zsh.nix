@@ -34,8 +34,6 @@
       initContent = ''
         export XDG_DATA_DIRS=$XDG_DATA_DIRS:/var/lib/flatpak/exports/share:/home/hitec/.local/share/flatpak/exports/share
         export PATH=$PATH:/home/hitec/.cargo/bin
-        nvim() { kitty @ set-spacing padding=0; command nvim "$@"; kitty @ set-spacing padding=10; }
-        hx() { kitty @ set-spacing padding=0; command hx "$@"; kitty @ set-spacing padding=10; }
         weather() {
           local base="wttr.in"
           if [[ "$1" == "-v" ]]; then

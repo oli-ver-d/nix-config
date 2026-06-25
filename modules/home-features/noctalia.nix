@@ -13,7 +13,8 @@
     ];
     programs.noctalia-shell = {
       enable = true;
-      package = self.packages.${pkgs.stdenv.hostPlatform.system}.myNoctalia;
+      settings = ./noctalia.settings.json;
+      # package = self.packages.${pkgs.stdenv.hostPlatform.system}.myNoctalia;
     };
   };
 }

@@ -42,6 +42,7 @@
       eza
       wlr-randr
       wayland-utils
+      neovim
     ];
 
     home.sessionVariables = {

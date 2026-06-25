@@ -201,6 +201,8 @@
       gcc # needed for rust to compile
       python313
       ripgrep
+      fd
+      lazygit
       bat
       fzf
       htop
