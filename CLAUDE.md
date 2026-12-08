@@ -18,16 +18,15 @@ All modules are auto-imported by import-tree. Each file sets attributes under `f
 | `modules/hosts/xps/configuration.nix` | System config (nvidia, hyprland, packages) | `flake.nixosModules.xpsConfiguration` |
 | `modules/hosts/xps/hardware.nix` | Hardware/filesystems | `flake.nixosModules.xpsHardware` |
 | `modules/hosts/xps/home.nix` | Home-manager user config | `flake.homeModules.hitecModule` + `flake.homeConfigurations.hitec` |
-| `modules/features/fonts.nix` | Font packages | `flake.nixosModules.fonts` |
-| `modules/features/home-manager.nix` | HM NixOS integration module | `flake.nixosModules.myHomeManager` |
-| `modules/home-features/*.nix` | Per-app home-manager modules | `flake.homeModules.*` (helix, kitty, noctalia, zsh) |
-| `modules/wrapped-apps/*.nix` | nix-wrapper-modules packages | `perSystem.packages.*` (myHelix, myKitty, myNoctalia) |
+| `modules/system/fonts.nix` | Font packages | `flake.nixosModules.fonts` |
+| `modules/system/home-manager.nix` | HM NixOS integration module | `flake.nixosModules.myHomeManager` |
+| `modules/apps/*.nix` | Per-app home-manager modules + wrapper packages | `flake.homeModules.*` + `perSystem.packages.*` (helix, kitty, noctalia) |
+| `modules/home/zsh.nix` | Zsh shell config | `flake.homeModules.zsh` |
 
 ### Key Inputs
 - `nixpkgs` (unstable), `home-manager`, `flake-parts`, `import-tree`
-- `noctalia` (legacy-v4) — desktop shell/bar for Hyprland
-- `wrapper-modules` (BirdeeHub/nix-wrapper-modules) — wraps helix/kitty with config baked in
-- `nixos-wsl`, `cbr-to-cbz` — **DEAD inputs, should be removed**
+- `noctalia` (legacy-v4) — desktop shell/bar for Hyprland (uses its own homeModule, not wrapper-modules)
+- `wrapper-modules` (BirdeeHub/nix-wrapper-modules) — wraps helix/kitty with config baked in (follows nixpkgs)
 
 ## User & System Details
 - **User**: hitec (Oliver Dennis)
@@ -61,11 +60,7 @@ alejandra .
 - Wrapped apps (helix, kitty) use `nix-wrapper-modules` — config is Nix-native, not dotfiles
 - Hyprland config is a raw `.conf` file symlinked via `home.file`, not managed by home-manager's hyprland module
 - System packages go in `configuration.nix`; user packages go in `home.nix`
-- The noctalia bar config is a JSON file at `modules/home-features/noctalia.settings.json`
+- The noctalia bar config is a JSON file at `modules/apps/noctalia.settings.json`
 
 ## Known Issues
-- `nixos-wsl` and `cbr-to-cbz` inputs are dead (WSL host removed, cbr-to-cbz commented out)
-- `wrapper-modules` input doesn't `follows = "nixpkgs"` — brings a separate nixpkgs copy
-- `noctalia.settings.json` has avatar path `/home/drfoobar/.face` instead of `/home/hitec/.face`
-- Zsh alias `tb` points to nonexistent `~/dotfiles/scripts/kitty_background.sh`
-- Helix config defines `pylyzer` language server but doesn't install it in `extraPackages`
+None currently.

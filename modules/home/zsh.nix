@@ -24,7 +24,6 @@
         fzv = "hx \$(fzf --preview='bat --color=always {}')";
         shutdownh = "sudo shutdown -h now";
         rebooth = "sudo reboot -h now";
-        tb = "~/dotfiles/scripts/kitty_background.sh";
         mc = "curl https://am.i.mullvad.net/connected";
         sd = "systemctl poweroff";
         rb = "systemctl reboot";

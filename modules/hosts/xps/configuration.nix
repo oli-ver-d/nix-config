@@ -252,7 +252,6 @@
       brightnessctl
       monero-gui
       qbittorrent
-      # (inputs.cbr-to-cbz.packages.${pkgs.system}.default)
       komga
       slurp
       grim

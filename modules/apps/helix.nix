@@ -62,10 +62,6 @@
             command = "ruff";
             args = ["server"];
           };
-          pylyzer = {
-            command = "pylyzer";
-            args = ["--server"];
-          };
           gopls = {
             command = "gopls";
             args = ["serve"];
