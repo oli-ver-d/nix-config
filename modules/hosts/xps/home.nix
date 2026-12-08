@@ -28,7 +28,7 @@
     home.stateVersion = "24.05";
 
     home.file = {
-      ".config/hypr/hyprland.conf".source = ./hyprland/hyprland.conf;
+      ".config/hypr/hyprland.lua".source = ./hyprland/hyprland.lua;
       ".config/hypr/start.sh".source = ./hyprland/start.sh;
     };
 

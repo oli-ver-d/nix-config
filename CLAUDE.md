@@ -25,7 +25,7 @@ All modules are auto-imported by import-tree. Each file sets attributes under `f
 
 ### Key Inputs
 - `nixpkgs` (unstable), `home-manager`, `flake-parts`, `import-tree`
-- `noctalia` (legacy-v4) — desktop shell/bar for Hyprland (uses its own homeModule, not wrapper-modules)
+- `noctalia` (v5) — desktop shell/bar for Hyprland (uses its own homeModule, not wrapper-modules)
 - `wrapper-modules` (BirdeeHub/nix-wrapper-modules) — wraps helix/kitty with config baked in (follows nixpkgs)
 
 ## User & System Details
@@ -33,7 +33,7 @@ All modules are auto-imported by import-tree. Each file sets attributes under `f
 - **Editor**: helix (`hx`)
 - **Shell**: zsh (oh-my-zsh, robbyrussell theme)
 - **Terminal**: kitty (Tokyo Night theme, 60% opacity)
-- **Desktop**: Hyprland + noctalia-shell bar
+- **Desktop**: Hyprland (>= 0.57, Lua config) + noctalia v5 bar
 - **GPU**: NVIDIA (open kernel module + modesetting)
 - **Locale**: en_GB, Europe/London timezone
 
@@ -58,9 +58,9 @@ alejandra .
 ## Conventions
 - Module files use the outer `{self, inputs, ...}:` pattern for flake-parts compatibility
 - Wrapped apps (helix, kitty) use `nix-wrapper-modules` — config is Nix-native, not dotfiles
-- Hyprland config is a raw `.conf` file symlinked via `home.file`, not managed by home-manager's hyprland module
+- Hyprland config is a raw Lua file (`modules/hosts/xps/hyprland/hyprland.lua`) symlinked via `home.file`, not managed by home-manager's hyprland module. Hyprland 0.57+ no longer reads `.conf`. Validate with `Hyprland --verify-config -c <file>`; API stubs live at `<hyprland>/share/hypr/stubs/hl.meta.lua`
 - System packages go in `configuration.nix`; user packages go in `home.nix`
-- The noctalia bar config is a JSON file at `modules/apps/noctalia.settings.json`
+- Noctalia config is Nix attrs in `modules/apps/noctalia.nix`, rendered to `~/.config/noctalia/config.toml` (v5 TOML schema, snake_case). Check with `noctalia config validate` — unknown keys are only warnings and are silently ignored
 
 ## Known Issues
 None currently.
