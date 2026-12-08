@@ -38,16 +38,19 @@
           end = ["battery" "volume" "clock"];
         };
 
+        # NixOS snowflake in place of the default control-center glyph
+        # (Tabler has no brand-nixos icon, so use the official SVG).
+        widget.control-center = {
+          custom_image = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+          custom_image_colorize = false;
+        };
+
         widget.clock = {
           format = "{:%H:%M}";
           tooltip_format = "{:%H:%M %a, %b %d}";
         };
 
-        dock = {
-          enabled = true;
-          position = "bottom";
-          auto_hide = true;
-        };
+        dock.enabled = false;
 
         control_center.shortcuts = [
           {type = "wifi";}
@@ -64,14 +67,15 @@
           fill_mode = "crop";
           transition = ["fade" "disc" "stripes" "wipe" "pixel" "honeycomb"];
           transition_duration = 1500;
+          # v4 kept the selection in ~/.cache/noctalia/wallpapers.json, which v5 ignores
+          default.path = "/home/hitec/dotfiles/wallpapers/creation_of_adam.jpg";
         };
 
         theme = {
           mode = "dark";
           source = "builtin";
-          # v4 used "Monochrome", which is not a v5 builtin palette.
           # v5 builtins: Ayu Catppuccin Dracula Eldritch Gruvbox Kanagawa Noctalia Nord "Rosé Pine" Tokyo-Night
-          builtin = "Noctalia";
+          builtin = "Tokyo-Night";
         };
 
         location = {
