@@ -240,7 +240,7 @@
       kdePackages.qtwayland
       kdePackages.qtsvg
       kdePackages.dolphin
-      libsForQt5.qt5.qtquickcontrols2
+      qt5.qtquickcontrols2
       pavucontrol
       playerctl
       xcursorthemes
@@ -261,6 +261,7 @@
       spotify-player
       # (callPackage ../../customnix/sddm-theme.nix {inherit pkgs;})
       elegant-sddm
+      claude-code
     ];
 
     nixpkgs.config.permittedInsecurePackages = [
