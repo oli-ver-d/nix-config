@@ -33,6 +33,7 @@
     };
 
     programs.home-manager.enable = true;
+    programs.claude-code.enable = true;
 
     home.packages = with pkgs; [
       nushell

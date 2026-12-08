@@ -1,48 +1,63 @@
-# Tasks for nixos dotfiles :)
+# Tasks
 
-## build [system]
+## build (system)
 
-> Builds the system and switches to the new config (default xps). Options: wsl, xps
+> Rebuild and switch to the new config. Options: xps (default), wsl
 
-~~~zsh
+```zsh
 if [[ -z "$system" ]]; then
   export system=xps
 fi
 
-echo "Building $system"
-
+echo "Building $system..."
 sudo nixos-rebuild switch --flake .#$system
-~~~
+```
 
 ## update
 
-> Update the flake.nix
+> Update all flake inputs
 
-~~~zsh
+```zsh
 nix flake update
-~~~
+```
+
+## check
+
+> Evaluate the flake and check for errors
+
+```zsh
+nix flake check
+```
+
+## format
+
+> Format all nix files with alejandra
+
+```zsh
+alejandra .
+```
 
 ## optimise
 
-> Optimise the nix store by removing duplicate entries and replacing them with a hard-link
+> Deduplicate the nix store by replacing identical files with hard links
 
-~~~zsh
+```zsh
 nix-store --optimise
-~~~
+```
 
 ## gc
 
-> Commit garbage collection, deleting unused stuff from the nix-store and old user profiles
+> Garbage collect unused store paths and old system/user profiles
 
-~~~zsh
+```zsh
 sudo nix-collect-garbage -d
 nix-collect-garbage
-~~~
+```
 
 ## list
 
-> Lists the systems current nixos generations that are available to boot into!
+> List available NixOS generations
 
-~~~zsh
+```zsh
 sudo nix-env -p /nix/var/nix/profiles/system --list-generations
-~~~
+```

@@ -232,7 +232,7 @@
       wl-clipboard
       jetbrains.rust-rover
       thunderbird
-      pamixer
+
       ydotool
       pinentry-all
       awww
@@ -240,7 +240,6 @@
       kdePackages.qtwayland
       kdePackages.qtsvg
 
-      qt5.qtquickcontrols2
       pavucontrol
       playerctl
       xcursorthemes
@@ -257,10 +256,9 @@
       grim
       vlc
       kdePackages.kleopatra
-      spotify-player
+
       # (callPackage ../../customnix/sddm-theme.nix {inherit pkgs;})
       elegant-sddm
-      claude-code
     ];
 
     nixpkgs.config.permittedInsecurePackages = [
