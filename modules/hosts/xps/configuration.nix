@@ -226,7 +226,7 @@
       bitwarden-desktop
       dolphin-emu
       tor-browser
-      zotero
+      # zotero  # temporarily disabled: firefox-onecrl FOD blocked by web.archive.org rate limiting
       font-awesome
       calibre
       wl-clipboard
@@ -235,11 +235,11 @@
       pamixer
       ydotool
       pinentry-all
-      swww
+      awww
       networkmanagerapplet
       kdePackages.qtwayland
       kdePackages.qtsvg
-      kdePackages.dolphin
+
       qt5.qtquickcontrols2
       pavucontrol
       playerctl
@@ -264,6 +264,7 @@
     ];
 
     nixpkgs.config.permittedInsecurePackages = [
+      "firefox-esr-140-bin-unwrapped-140.17.0esr"
     ];
 
     # Some programs need SUID wrappers, can be configured further or are

@@ -19,6 +19,7 @@
       self.homeModules.helix
       self.homeModules.kitty
       self.homeModules.noctalia
+      self.homeModules.luciole
       self.homeModules.zsh
     ];
     home.username = "hitec";
