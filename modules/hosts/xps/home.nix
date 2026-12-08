@@ -32,10 +32,6 @@
     };
 
     programs.home-manager.enable = true;
-    nixpkgs.config = {
-      allowBroken = true;
-      allowUnfree = true;
-    };
 
     home.packages = with pkgs; [
       nushell
@@ -83,6 +79,7 @@
     gtk.theme.package = pkgs.adw-gtk3;
     gtk.iconTheme.name = "Adwaita";
     gtk.iconTheme.package = pkgs.adwaita-icon-theme;
+    gtk.gtk4.theme = null;
 
     services.spotifyd.enable = true;
     services.spotifyd.settings = {

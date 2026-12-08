@@ -21,7 +21,7 @@
   }: {
     packages.myHelix = inputs.wrapper-modules.wrappers.helix.wrap {
       inherit pkgs;
-      extraPackages = with pkgs; [
+      runtimePkgs = with pkgs; [
         # Nix LSP
         nixd
         # Python LSPs

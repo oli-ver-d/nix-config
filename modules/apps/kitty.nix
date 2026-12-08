@@ -20,7 +20,7 @@
     packages.myKitty = inputs.wrapper-modules.wrappers.kitty.wrap {
       inherit pkgs;
       font.name = "DejaVu Mono Nerd Font";
-      extraPackages = with pkgs; [
+      runtimePkgs = with pkgs; [
         nerd-fonts.dejavu-sans-mono
       ];
       settings = {
