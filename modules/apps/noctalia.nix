@@ -63,12 +63,12 @@
 
         wallpaper = {
           enabled = true;
-          directory = "/home/hitec/dotfiles/wallpapers";
+          directory = "${../../wallpapers}";
           fill_mode = "crop";
           transition = ["fade" "disc" "stripes" "wipe" "pixel" "honeycomb"];
           transition_duration = 1500;
           # v4 kept the selection in ~/.cache/noctalia/wallpapers.json, which v5 ignores
-          default.path = "/home/hitec/dotfiles/wallpapers/creation_of_adam.jpg";
+          default.path = "${../../wallpapers}/creation_of_adam.jpg";
         };
 
         theme = {

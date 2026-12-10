@@ -54,10 +54,6 @@
 
     nix.nixPath = ["nixpkgs=${inputs.nixpkgs}"];
 
-    # nixpkgs.config.packageOverrides = pkgs: {
-    #   todo-cli = pkgs.callPackage ../../customnix/todo-cli.nix {};
-    # };
-
     # Bootloader.
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
@@ -170,12 +166,6 @@
     services.mullvad-vpn.gui.enable = true;
     virtualisation.docker.enable = true;
 
-    # home-manager = {
-    #   extraSpecialArgs = {inherit inputs;};
-    #   users = {
-    #     "hitec" = import ./home/home.nix;
-    #   };
-    # };
     home-manager.users.hitec = self.homeModules.hitecModule;
     home-manager.backupFileExtension = "backup2";
 
@@ -235,7 +225,6 @@
 
       ydotool
       pinentry-all
-      awww
       networkmanagerapplet
       kdePackages.qtwayland
       kdePackages.qtsvg
@@ -257,7 +246,6 @@
       vlc
       kdePackages.kleopatra
 
-      # (callPackage ../../customnix/sddm-theme.nix {inherit pkgs;})
       elegant-sddm
     ];
 

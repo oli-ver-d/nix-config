@@ -21,16 +21,12 @@
       self.homeModules.noctalia
       self.homeModules.luciole
       self.homeModules.zsh
+      self.homeModules.hyprland
     ];
     home.username = "hitec";
     home.homeDirectory = "/home/hitec";
 
     home.stateVersion = "24.05";
-
-    home.file = {
-      ".config/hypr/hyprland.lua".source = ./hyprland/hyprland.lua;
-      ".config/hypr/start.sh".source = ./hyprland/start.sh;
-    };
 
     programs.home-manager.enable = true;
     programs.claude-code.enable = true;

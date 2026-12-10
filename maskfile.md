@@ -2,7 +2,7 @@
 
 ## build (system)
 
-> Rebuild and switch to the new config. Options: xps (default), wsl
+> Rebuild and switch to the new config. Options: xps (default)
 
 ```zsh
 if [[ -z "$system" ]]; then

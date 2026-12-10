@@ -22,6 +22,7 @@ All modules are auto-imported by import-tree. Each file sets attributes under `f
 | `modules/system/home-manager.nix` | HM NixOS integration module | `flake.nixosModules.myHomeManager` |
 | `modules/apps/*.nix` | Per-app home-manager modules + wrapper packages | `flake.homeModules.*` + `perSystem.packages.*` (helix, kitty, noctalia) |
 | `modules/home/zsh.nix` | Zsh shell config | `flake.homeModules.zsh` |
+| `modules/home/hyprland.nix` | Hyprland config (Nix → Lua) | `flake.homeModules.hyprland` |
 
 ### Key Inputs
 - `nixpkgs` (unstable), `home-manager`, `flake-parts`, `import-tree`
@@ -58,7 +59,7 @@ alejandra .
 ## Conventions
 - Module files use the outer `{self, inputs, ...}:` pattern for flake-parts compatibility
 - Wrapped apps (helix, kitty) use `nix-wrapper-modules` — config is Nix-native, not dotfiles
-- Hyprland config is a raw Lua file (`modules/hosts/xps/hyprland/hyprland.lua`) symlinked via `home.file`, not managed by home-manager's hyprland module. Hyprland 0.57+ no longer reads `.conf`. Validate with `Hyprland --verify-config -c <file>`; API stubs live at `<hyprland>/share/hypr/stubs/hl.meta.lua`
+- Hyprland config is pure Nix in `modules/home/hyprland.nix`, rendered to `~/.config/hypr/hyprland.lua` by home-manager's `wayland.windowManager.hyprland` (`configType = "lua"`, required since Hyprland 0.57 no longer reads `.conf`). Each `settings.<name>` becomes `hl.<name>(...)` (lists → one call each, `_args` → multi-arg call); use `lib.generators.mkLuaInline` for dispatchers/functions. `package = null` since the NixOS module installs Hyprland. Inspect output with `nix eval --raw .#nixosConfigurations.xps.config.home-manager.users.hitec.xdg.configFile.\"hypr/hyprland.lua\".text` and validate with `Hyprland --verify-config -c <file>`
 - System packages go in `configuration.nix`; user packages go in `home.nix`
 - Noctalia config is Nix attrs in `modules/apps/noctalia.nix`, rendered to `~/.config/noctalia/config.toml` (v5 TOML schema, snake_case). Check with `noctalia config validate` — unknown keys are only warnings and are silently ignored
 

@@ -4,6 +4,10 @@
   ...
 }: {
   flake.homeModules.zsh = {pkgs, ...}: {
+    # flatpak export dirs are already on XDG_DATA_DIRS via services.flatpak
+    home.sessionPath = ["$HOME/.cargo/bin"];
+    home.sessionVariables.WEATHER_LOCATION = "Preston"; # default for `weather`
+
     programs.zsh = {
       enable = true;
       enableCompletion = true;
@@ -31,21 +35,13 @@
       };
 
       initContent = ''
-        export XDG_DATA_DIRS=$XDG_DATA_DIRS:/var/lib/flatpak/exports/share:/home/hitec/.local/share/flatpak/exports/share
-        export PATH=$PATH:/home/hitec/.cargo/bin
         weather() {
           local base="wttr.in"
           if [[ "$1" == "-v" ]]; then
             base="v2d.wttr.in"
             shift
           fi
-          if [[ -n "$1" ]]; then
-            curl "$base/$1"
-          else
-            local default_location
-            default_location="$(<~/.weather)"
-            curl "$base/$default_location"
-          fi
+          curl "$base/''${1:-$WEATHER_LOCATION}"
         }
       '';
     };
