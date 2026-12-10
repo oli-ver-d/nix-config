@@ -22,6 +22,7 @@
       self.homeModules.luciole
       self.homeModules.zsh
       self.homeModules.hyprland
+      self.homeModules.umbriel
     ];
     home.username = "hitec";
     home.homeDirectory = "/home/hitec";
@@ -29,7 +30,10 @@
     home.stateVersion = "24.05";
 
     programs.home-manager.enable = true;
-    programs.claude-code.enable = true;
+    programs.claude-code = {
+      enable = true;
+      package = inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    };
 
     home.packages = with pkgs; [
       nushell

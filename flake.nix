@@ -13,9 +13,16 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Umbriel compositor (second session alongside Hyprland).
+    umbriel = {
+      url = "github:noctalia-dev/umbriel";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     luciole = {
       url = "github:noctalia-dev/luciole";
     };
+    # Claude Code, tracked hourly upstream. No nixpkgs.follows so claude-code.cachix.org hits.
+    claude-code.url = "github:sadjow/claude-code-nix";
     wrapper-modules = {
       url = "github:BirdeeHub/nix-wrapper-modules";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -23,5 +30,4 @@
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake {inherit inputs;} (inputs.import-tree ./modules);
-
 }

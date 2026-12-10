@@ -11,6 +11,7 @@
     imports = [
       self.nixosModules.xpsHardware
       self.nixosModules.fonts
+      inputs.umbriel.nixosModules.default
     ];
 
     users.users.hitec = {
@@ -22,7 +23,11 @@
       shell = pkgs.zsh;
     };
 
-    nix.settings.experimental-features = ["nix-command" "flakes"];
+    nix.settings = {
+      experimental-features = ["nix-command" "flakes"];
+      extra-substituters = ["https://claude-code.cachix.org"];
+      extra-trusted-public-keys = ["claude-code.cachix.org-1:YeXf2aNu7UTX8Vwrze0za1WEDS+4DuI2kVeWEE4fsRk="];
+    };
 
     # Set your time zone.
     time.timeZone = "Europe/London";
@@ -83,20 +88,23 @@
     # Enable the X11 windowing system.
     qt.enable = true;
 
-    services.displayManager.sddm = {
+    # Noctalia greeter (nixpkgs module): sets up greetd, Polkit and AccountsService
+    services.displayManager.noctalia-greeter = {
       enable = true;
-      wayland.enable = true;
-      settings = {
-        General = {
-          DefaultSession = "hyprland.desktop";
-        };
-      };
+      settings.cursor.size = 24;
+      settings.keyboard.layout = "gb";
+      cursorTheme.package = pkgs.bibata-cursors;
+      cursorTheme.name = "Bibata-Modern-Ice";
     };
 
     programs.hyprland = {
       enable = true;
       xwayland.enable = true;
     };
+
+    # Umbriel: second Wayland session (pick it in the greeter). Installs
+    # xdg-desktop-portal-umbriel and registers the session.
+    programs.umbriel.enable = true;
 
     environment.sessionVariables = {
       WLR_NO_HARDWARE_CURSORS = "1";
@@ -245,8 +253,6 @@
       grim
       vlc
       kdePackages.kleopatra
-
-      elegant-sddm
     ];
 
     nixpkgs.config.permittedInsecurePackages = [
